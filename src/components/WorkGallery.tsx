@@ -5,15 +5,7 @@ import type { Work } from '@/data/works';
 import { waLink } from '@/data/siteConfig';
 import CompareSlider from './CompareSlider';
 
-export default function WorkGallery({
-  works,
-  fit = 'auto',
-  cols = 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
-}: {
-  works: Work[];
-  fit?: 'auto' | 'contain' | 'cover';
-  cols?: string;
-}) {
+export default function WorkGallery({ works }: { works: Work[] }) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const [zoom, setZoom] = useState(false);
   const touchX = useRef<number | null>(null);
@@ -52,58 +44,42 @@ export default function WorkGallery({
 
   if (works.length === 0) return null;
 
-  const isContain = (w: Work) => (fit === 'contain' ? true : fit === 'cover' ? false : w.subcategory === 'dimensions');
-
   return (
     <>
-      <ul className={`grid gap-3 sm:gap-4 ${cols}`}>
-        {works.map((w, i) => {
-          const contain = isContain(w);
-          return (
-            <li key={w.id}>
-              <button
-                onClick={() => {
-                  setZoom(false);
-                  setOpenIdx(i);
-                }}
-                className="group flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-line bg-surface p-2 text-start shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:shadow-xl active:scale-[.99]"
-              >
-                <div
-                  className={`relative aspect-[4/5] w-full overflow-hidden rounded-[16px] ${
-                    contain ? 'bg-white p-1.5 dark:bg-[#1e1612]' : 'bg-sand'
-                  }`}
-                >
-                  <img
-                    src={w.after}
-                    alt={w.title}
-                    loading="lazy"
-                    decoding="async"
-                    className={`h-full w-full transition-transform duration-500 ${
-                      contain ? 'object-contain group-hover:scale-[1.03]' : 'object-cover group-hover:scale-105'
-                    }`}
-                  />
-                  <span className="pointer-events-none absolute end-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full bg-pine/75 text-white opacity-90 backdrop-blur-sm transition group-hover:bg-brass group-hover:text-pine sm:opacity-0 sm:group-hover:opacity-100">
-                    <Expand size={14} />
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {works.map((w, i) => (
+          <li key={w.id}>
+            <button
+              onClick={() => {
+                setZoom(false);
+                setOpenIdx(i);
+              }}
+              className="group flex h-full w-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface p-1.5 text-start shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:shadow-xl active:scale-[.99] sm:p-2"
+            >
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[14px] bg-sand sm:rounded-[16px]">
+                <img
+                  src={w.after}
+                  alt={w.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="pointer-events-none absolute end-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full bg-pine/75 text-white opacity-90 backdrop-blur-sm transition group-hover:bg-brass group-hover:text-pine sm:opacity-0 sm:group-hover:opacity-100">
+                  <Expand size={14} />
+                </span>
+                {w.before && (
+                  <span className="pointer-events-none absolute start-2.5 top-2.5 rounded-full bg-brass px-2.5 py-0.5 text-[11px] font-medium text-pine">
+                    قبل وبعد
                   </span>
-                  {w.before && (
-                    <span className="pointer-events-none absolute start-2.5 top-2.5 rounded-full bg-brass px-2.5 py-0.5 text-[11px] font-medium text-pine">
-                      قبل وبعد
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center justify-between gap-2 px-1.5 pb-1 pt-2.5">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-ink">{w.title}</p>
-                    {w.note && <p className="truncate text-xs text-muted">{w.note}</p>}
-                  </div>
-                  <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">
-                    #{i + 1}
-                  </span>
-                </div>
-              </button>
-            </li>
-          );
-        })}
+                )}
+              </div>
+              <div className="px-1.5 pb-1 pt-2.5">
+                <p className="truncate text-sm font-semibold text-ink">{w.title}</p>
+                {w.note && <p className="truncate text-xs text-muted">{w.note}</p>}
+              </div>
+            </button>
+          </li>
+        ))}
       </ul>
 
       {open && openIdx !== null && (
@@ -124,10 +100,7 @@ export default function WorkGallery({
           >
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold sm:text-base">{open.title}</p>
-              <p className="truncate text-xs text-white/65">
-                {open.note ? `${open.note} · ` : ''}
-                {openIdx + 1} من {works.length}
-              </p>
+              {open.note && <p className="truncate text-xs text-white/65">{open.note}</p>}
             </div>
             <div className="flex shrink-0 items-center gap-2">
               {!open.before && (
@@ -141,6 +114,8 @@ export default function WorkGallery({
               )}
               <a
                 href={waLink(`السلام عليكم، أعجبني هذا التصميم (${open.title}${open.note ? ` - ${open.note}` : ''}) وأرغب بالاستفسار عنه.`)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-10 items-center gap-1.5 rounded-full bg-brass px-4 text-xs font-semibold text-pine transition hover:bg-brass2 sm:text-sm"
               >
                 <MessageCircle size={15} />
@@ -207,7 +182,7 @@ export default function WorkGallery({
                   className={`rounded-2xl border border-white/15 bg-white/5 shadow-2xl transition-all duration-300 ${
                     zoom
                       ? 'w-[160vw] max-w-none cursor-zoom-out sm:w-[95vw]'
-                      : 'max-h-[68vh] w-auto max-w-full cursor-zoom-in object-contain'
+                      : 'max-h-[70vh] w-auto max-w-full cursor-zoom-in object-contain'
                   }`}
                 />
               )}
@@ -215,10 +190,7 @@ export default function WorkGallery({
           </div>
 
           {works.length > 1 && (
-            <div
-              className="border-t border-white/10 px-3 py-2.5"
-              onClick={(e) => e.stopPropagation()}
-            >
+            <div className="border-t border-white/10 px-3 py-2.5" onClick={(e) => e.stopPropagation()}>
               <div ref={stripRef} className="noscroll mx-auto flex max-w-4xl gap-2 overflow-x-auto pb-0.5">
                 {works.map((item, idx) => (
                   <button

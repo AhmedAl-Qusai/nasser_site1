@@ -56,37 +56,6 @@ export function RoomsArchitectural({
 
   return (
     <>
-      {mode === 'storage' && (
-        <>
-          <group position={[-2.2, 0, -4.18]}>
-            <Wardrobe n={2} bw={1.05} h={2.72} d={0.56} cfg={cfg} tex={doorTex} m={m} pick={pick} inner="shelves" />
-          </group>
-          <group position={[0, 0, -4.2]}>
-            <Wardrobe n={2} bw={1.1} h={2.72} d={0.52} cfg={cfg} tex={doorTex} m={m} pick={pick} inner="shelves" noDoors />
-          </group>
-          <group position={[2.2, 0, -4.18]}>
-            <Wardrobe n={2} bw={1.05} h={2.72} d={0.56} cfg={cfg} tex={doorTex} m={m} pick={pick} inner="shelves" />
-          </group>
-
-          <group position={[-3.62, 0, -1.0]} rotation={[0, Math.PI / 2, 0]}>
-            <Wardrobe n={3} bw={1.1} h={2.72} d={0.5} cfg={cfg} tex={doorTex} m={m} pick={pick} inner="shelves" noDoors />
-          </group>
-          <group position={[3.62, 0, -1.0]} rotation={[0, -Math.PI / 2, 0]}>
-            <Wardrobe n={3} bw={1.1} h={2.72} d={0.5} cfg={cfg} tex={doorTex} m={m} pick={pick} inner="shelves" noDoors />
-          </group>
-
-          <group position={[0, 0, -1.55]}>
-            <DrawerBank w={1.75} h={0.86} d={0.86} rows={3} cfg={cfg} tex={doorTex} pick={pick} />
-            <TexBox p={[0, 0.89, 0]} s={[1.82, 0.045, 0.92]} tex={headTex} onClick={pick('bed')} />
-            <Led p={[0, 0.04, 0.44]} s={[1.68, 0.02, 0.025]} m={m} onClick={pick('light')} />
-          </group>
-
-          <LedLight p={[0, 2.1, -3.6]} m={m} power={3.8} dist={5} />
-          <LedLight p={[-2.9, 1.9, -1.0]} m={m} power={2.8} dist={4} />
-          <LedLight p={[2.9, 1.9, -1.0]} m={m} power={2.8} dist={4} />
-        </>
-      )}
-
       {mode === 'cladding' && (
         <>
           <Box p={[-2.45, 1.35, -4.95]} s={[1.4, 2.7, 0.05]} c="#e8dfd1" />
@@ -176,51 +145,6 @@ export function RoomsArchitectural({
           <TexBox p={[0.1, 0.36, -2.55]} s={[1.36, 0.045, 0.82]} tex={headTex} onClick={pick('bed')} />
           <Led p={[0.1, 0.04, -2.55]} s={[1.2, 0.018, 0.68]} m={m} onClick={pick('light')} />
           <Box p={[-0.1, 0.012, -2.15]} s={[4.8, 0.02, 3.2]} c="#cfc6b4" />
-        </>
-      )}
-
-      {mode === 'wpc' && (
-        <>
-          <Box p={[0, 1.5, -4.46]} s={[7.8, 3.0, 0.05]} c="#e9e1d3" />
-          {[-2.35, 0, 2.35].map((x) => (
-            <LedLight key={x} p={[x, 2.1, -4.1]} m={m} power={2.8} dist={3.6} />
-          ))}
-
-          <Box p={[-3.38, 1.5, -3.65]} s={[1.24, 3.0, 0.18]} c={cfg.side} onClick={pick('side')} />
-          <Box p={[-1.28, 1.5, -3.65]} s={[1.0, 3.0, 0.18]} c={cfg.side} onClick={pick('side')} />
-          <Box p={[1.28, 1.5, -3.65]} s={[1.0, 3.0, 0.18]} c={cfg.side} onClick={pick('side')} />
-          <Box p={[3.38, 1.5, -3.65]} s={[1.24, 3.0, 0.18]} c={cfg.side} onClick={pick('side')} />
-          <Box p={[0, 2.75, -3.65]} s={[7.8, 0.5, 0.18]} c={cfg.side} onClick={pick('side')} />
-
-          <group position={[-2.28, 0, -3.65]}>
-            <TexBox p={[-0.52, 1.25, 0]} s={[0.09, 2.52, 0.22]} tex={headTex} onClick={pick('bed')} />
-            <TexBox p={[0.52, 1.25, 0]} s={[0.09, 2.52, 0.22]} tex={headTex} onClick={pick('bed')} />
-            <TexBox p={[0, 2.52, 0]} s={[1.14, 0.09, 0.22]} tex={headTex} onClick={pick('bed')} />
-            <Door i={0} n={1} bw={0.96} h={2.48} d={0.14} cfg={cfg} tex={doorTex} pick={pick} forceKind="hinged" />
-            <Led p={[0, 2.59, 0.11]} s={[1.1, 0.022, 0.025]} m={m} onClick={pick('light')} />
-          </group>
-
-          <group position={[0, 0, -3.65]}>
-            <TexBox p={[-0.82, 1.25, 0]} s={[0.09, 2.52, 0.22]} tex={headTex} onClick={pick('bed')} />
-            <TexBox p={[0.82, 1.25, 0]} s={[0.09, 2.52, 0.22]} tex={headTex} onClick={pick('bed')} />
-            <TexBox p={[0, 2.52, 0]} s={[1.74, 0.09, 0.22]} tex={headTex} onClick={pick('bed')} />
-            <Door i={0} n={2} bw={0.78} h={2.48} d={0.14} cfg={cfg} tex={doorTex} pick={pick} forceKind="hinged" />
-            <Door i={1} n={2} bw={0.78} h={2.48} d={0.14} cfg={cfg} tex={doorTex} pick={pick} forceKind="hinged" />
-            <Led p={[0, 2.59, 0.11]} s={[1.7, 0.022, 0.025]} m={m} onClick={pick('light')} />
-          </group>
-
-          <group position={[2.28, 0, -3.65]}>
-            <TexBox p={[-0.52, 1.25, 0]} s={[0.09, 2.52, 0.22]} tex={headTex} onClick={pick('bed')} />
-            <TexBox p={[0.52, 1.25, 0]} s={[0.09, 2.52, 0.22]} tex={headTex} onClick={pick('bed')} />
-            <TexBox p={[0, 2.52, 0]} s={[1.14, 0.09, 0.22]} tex={headTex} onClick={pick('bed')} />
-            <Box p={[0, 2.34, 0]} s={[0.94, 0.28, 0.04]} c="#b8c9c7" rough={0.18} />
-            <Door i={1} n={1} bw={0.96} h={2.18} d={0.14} cfg={cfg} tex={doorTex} pick={pick} forceKind="hinged" />
-            <Led p={[0, 2.59, 0.11]} s={[1.1, 0.022, 0.025]} m={m} onClick={pick('light')} />
-          </group>
-
-          <Box p={[-3.38, 0.07, -3.55]} s={[1.24, 0.14, 0.03]} c="#2d241f" />
-          <Box p={[3.38, 0.07, -3.55]} s={[1.24, 0.14, 0.03]} c="#2d241f" />
-          <Box p={[0, 0.012, -1.55]} s={[2.4, 0.02, 3.4]} c="#cdc3b1" />
         </>
       )}
 

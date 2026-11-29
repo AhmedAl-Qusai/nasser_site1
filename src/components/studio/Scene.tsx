@@ -284,11 +284,8 @@ const BASE_BOXES: Record<Mode, [number, number, number, number][]> = {
   coffee: [[0, -4.18, 2.2, 0.45], [-0.35, -2.55, 0.85, 0.45]],
   entry: [[0, -4.2, 3.5, 0.45]],
   laundry: [[0, -4.15, 2.7, 0.48]],
-  vanity: [[0, -4.15, 2.7, 0.45]],
-  storage: [[0, -4.18, 3.5, 0.45], [-3.62, -1.0, 0.4, 1.75], [3.62, -1.0, 0.4, 1.75], [0, -1.55, 0.98, 0.52]],
   cladding: [[0, -4.3, 3.5, 0.35], [0.25, -1.2, 1.5, 0.55], [0.25, -2.45, 0.58, 0.52]],
   furniture: [[0, -4.18, 2.3, 0.4], [-0.35, -1.45, 1.6, 0.58], [-2.15, -2.35, 0.55, 1.12], [1.95, -2.45, 0.55, 0.55], [0.1, -2.55, 0.72, 0.45]],
-  wpc: [[-3.38, -3.65, 0.65, 0.2], [-1.28, -3.65, 0.52, 0.2], [1.28, -3.65, 0.52, 0.2], [3.38, -3.65, 0.65, 0.2]],
   renovation: [[0, -4.18, 3.4, 0.4], [0, -1.55, 1.25, 0.52]],
   kitchens: [[0, -4.12, 3.5, 0.48], [0.35, -1.65, 1.35, 0.58], [0.35, -0.82, 0.95, 0.25]],
   commercial: [[-0.45, -4.18, 2.5, 0.42], [-0.65, -2.15, 1.65, 0.48], [2.25, -1.7, 0.75, 1.2]],
@@ -304,11 +301,8 @@ const START_Z: Record<Mode, number> = {
   coffee: 1.3,
   entry: 1.7,
   laundry: 1.4,
-  vanity: 1.3,
-  storage: 2.3,
   cladding: 2.0,
   furniture: 2.2,
-  wpc: 1.7,
   renovation: 2.1,
   kitchens: 2.4,
   commercial: 2.2,
@@ -324,7 +318,6 @@ export default function Scene({ cfg, ctl }: { cfg: Cfg; ctl: Ctl }) {
   const boxes = useMemo(() => {
     const base = BASE_BOXES[cfg.mode];
     if (cfg.mode === 'pocket' && !cfg.open) return [...base, [0, -2.25, 1.1, 0.18] as [number, number, number, number]];
-    if (cfg.mode === 'wpc' && !cfg.open) return [...base, [0, -3.65, 3.6, 0.18] as [number, number, number, number]];
     return base;
   }, [cfg.mode, cfg.open]);
 

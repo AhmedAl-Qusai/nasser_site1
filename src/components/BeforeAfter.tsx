@@ -19,7 +19,7 @@ export default function BeforeAfter({ items }: { items: (Work & { before: string
           </div>
           <p className="mt-6 text-white/85">{p.note}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={waLink(`السلام عليكم، أرغب بتصميم مثل: ${p.title}`)} className="inline-flex items-center gap-2 rounded-full bg-brass px-6 py-3 text-sm font-medium text-pine transition hover:bg-brass2"><MessageCircle size={16} />اطلب تصميمًا مثل هذا</a>
+            <a href={waLink(`السلام عليكم، أرغب بتصميم مثل: ${p.title}`)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-brass px-6 py-3 text-sm font-medium text-pine transition hover:bg-brass2"><MessageCircle size={16} />اطلب تصميمًا مثل هذا</a>
             <Link href="/portfolio/" className="rounded-full border border-white/25 px-6 py-3 text-sm transition hover:border-brass">كل الأعمال</Link>
           </div>
         </div>

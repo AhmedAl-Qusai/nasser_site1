@@ -357,46 +357,6 @@ export function RoomsHome({
           <Box p={[0, 0.012, -2.4]} s={[3.8, 0.02, 2.1]} c="#d5cfc2" />
         </>
       )}
-
-      {mode === 'vanity' && (
-        <>
-          <TexBox p={[-0.35, 1.52, -4.45]} s={[3.6, 2.76, 0.05]} tex={headTex} onClick={pick('bed')} />
-          {[-2.05, -1.9, 1.2, 1.35].map((x) => (
-            <TexBox key={x} p={[x, 1.52, -4.4]} s={[0.08, 2.76, 0.05]} tex={doorTex} onClick={pick('doors')} />
-          ))}
-
-          <group position={[-0.35, 0.32, -4.14]}>
-            <DrawerBank w={2.65} h={0.54} d={0.56} rows={2} cfg={cfg} tex={doorTex} pick={pick} />
-          </group>
-          <TexBox p={[-0.35, 0.89, -4.12]} s={[2.72, 0.06, 0.6]} tex={headTex} onClick={pick('bed')} />
-          <Led p={[-0.35, 0.3, -3.9]} s={[2.55, 0.022, 0.025]} m={m} onClick={pick('light')} />
-
-          {[-1.0, 0.3].map((x) => (
-            <group key={x}>
-              <mesh position={[x, 1.0, -4.1]}>
-                <cylinderGeometry args={[0.26, 0.21, 0.16, 28]} />
-                <meshStandardMaterial color="#f8f6f2" roughness={0.14} />
-              </mesh>
-              <Box p={[x, 1.12, -4.34]} s={[0.038, 0.28, 0.038]} c={hw} metal={0.8} rough={0.2} />
-              <Box p={[x, 1.24, -4.26]} s={[0.035, 0.035, 0.16]} c={hw} metal={0.8} rough={0.2} />
-              <Box p={[x, 1.78, -4.39]} s={[0.88, 1.18, 0.03]} c="#d5e3e2" metal={0.6} rough={0.06} />
-              <Led p={[x, 1.78, -4.41]} s={[0.96, 1.26, 0.02]} m={m} onClick={pick('light')} />
-              <mesh position={[x + 0.52, 2.05, -4.1]}>
-                <sphereGeometry args={[0.075, 12, 10]} />
-                <meshStandardMaterial color="#ffe5be" emissive="#ffc875" emissiveIntensity={n || m.on ? 2.2 : 0.4} />
-              </mesh>
-            </group>
-          ))}
-          <LedLight p={[-1.0, 1.7, -3.8]} m={m} power={3.2} dist={4} />
-          <LedLight p={[0.3, 1.7, -3.8]} m={m} power={3.2} dist={4} />
-          <LedLight p={[-0.35, 0.25, -3.7]} m={m} power={2.0} dist={3} />
-
-          <group position={[2.0, 0, -4.18]}>
-            <Wardrobe n={1} bw={0.98} h={2.62} d={0.48} cfg={cfg} tex={doorTex} m={m} pick={pick} inner="shelves" />
-          </group>
-          <Box p={[-0.1, 0.012, -2.45]} s={[3.5, 0.02, 2.0]} c="#cdc3b1" />
-        </>
-      )}
     </>
   );
 }

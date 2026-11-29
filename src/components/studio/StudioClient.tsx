@@ -1,9 +1,23 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { MessageCircle, Footprints, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, LayoutGrid, Lightbulb, Moon, Sun, DoorOpen } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronUp,
+  DoorOpen,
+  Footprints,
+  LayoutGrid,
+  Lightbulb,
+  MessageCircle,
+  Moon,
+  MoreHorizontal,
+  Palette,
+  SlidersHorizontal,
+  Sun,
+  X,
+} from 'lucide-react';
 import { waLink } from '@/data/siteConfig';
-import type { Mat, Zone, Mode } from './Scene';
+import type { Mat, Mode, Zone } from './Scene';
 
 const Scene = dynamic(() => import('./Scene'), {
   ssr: false,
@@ -54,7 +68,6 @@ type StyleLabels = { flat: string; grooved: string; glass: string };
 type ModeInfo = {
   k: Mode;
   l: string;
-  doorTab: string;
   openLabel: [string, string];
   accentTab?: string;
   accentLabel?: string;
@@ -68,20 +81,17 @@ type ModeInfo = {
 const defaultStyles: StyleLabels = { flat: 'مسطح سادة', grooved: 'مخدّد شرائح', glass: 'واجهة زجاج' };
 
 const modes: ModeInfo[] = [
-  { k: 'closets', l: 'حلول الخزائن', doorTab: 'الخزانة والأبواب', openLabel: ['افتح أبواب الخزانة', 'أغلق أبواب الخزانة'], accentTab: 'البنش والمقعد', fabricLabel: 'لون وسادة المقعد' },
-  { k: 'bedroom', l: 'غرف النوم', doorTab: 'الخزانة والأدراج', openLabel: ['افتح الخزانة والأدراج', 'أغلق الخزانة والأدراج'], accentTab: 'السرير والخلفية', accentLabel: 'خلفية الجدار والتسريحة', fabricLabel: 'لون السرير والمفروشات' },
-  { k: 'walkin', l: 'غرف الملابس', doorTab: 'الخزائن والجزيرة', openLabel: ['افتح الخزائن وأدراج الجزيرة', 'أغلق الخزائن والأدراج'], accentTab: 'سطح الجزيرة والمقعد', accentLabel: 'رخام الجزيرة الوسطية', fabricLabel: 'لون البوف', defaultStyle: 'glass' },
-  { k: 'tv', l: 'وحدات التلفزيون', doorTab: 'الوحدة والخزائن', openLabel: ['افتح خزائن التلفزيون', 'أغلق خزائن التلفزيون'], accentTab: 'الخلفية والأريكة', accentLabel: 'لوح الخلفية والطاولة', fabricLabel: 'لون الأريكة' },
-  { k: 'display', l: 'وحدات العرض والمكتبات', doorTab: 'المكتبة والواجهات', openLabel: ['افتح خزائن المكتبة', 'أغلق خزائن المكتبة'], accentTab: 'الخلفية والكرسي', accentLabel: 'خلفية المكتبة والطاولة', fabricLabel: 'لون كرسي القراءة', defaultStyle: 'glass' },
-  { k: 'coffee', l: 'ركن القهوة', doorTab: 'خزائن ركن القهوة', openLabel: ['افتح الخزائن ودرج الكبسولات', 'أغلق الخزائن والدرج'], accentTab: 'الرخام والكراسي', accentLabel: 'سطح الرخام والخلفية', fabricLabel: 'لون الكراسي' },
-  { k: 'entry', l: 'خزائن المداخل', doorTab: 'خزانة المدخل والأحذية', openLabel: ['افتح خزائن المدخل والأحذية', 'أغلق خزائن المدخل'], accentTab: 'الرخام ومقعد الجلوس', accentLabel: 'سطح الكونسول', fabricLabel: 'لون مقعد الجلوس', defaultKind: 'hinged' },
-  { k: 'laundry', l: 'غرف الغسيل', doorTab: 'خزائن الغسيل', openLabel: ['افتح الخزائن وسلة الفرز', 'أغلق الخزائن والسلة'], accentTab: 'سطح الطي والخلفية', accentLabel: 'سطح الرخام والخلفية', defaultKind: 'hinged' },
-  { k: 'vanity', l: 'وحدات المغاسل', doorTab: 'وحدة المغسلة والخزانة', openLabel: ['افتح أدراج وخزانة المغسلة', 'أغلق الأدراج والخزانة'], accentTab: 'الرخام والخلفية', accentLabel: 'سطح الرخام والتكسية', defaultKind: 'hinged', defaultStyle: 'grooved' },
-  { k: 'storage', l: 'غرف التخزين', doorTab: 'الخزائن والأرفف', openLabel: ['افتح الخزائن وأدراج الفرز', 'أغلق الخزائن والأدراج'], accentTab: 'طاولة الفرز', accentLabel: 'سطح طاولة الفرز الوسطية', defaultKind: 'hinged' },
+  { k: 'closets', l: 'حلول الخزائن', openLabel: ['افتح أبواب الخزانة', 'أغلق أبواب الخزانة'], accentTab: 'البنش والمقعد', fabricLabel: 'لون وسادة المقعد' },
+  { k: 'bedroom', l: 'غرف النوم', openLabel: ['افتح الخزانة والأدراج', 'أغلق الخزانة والأدراج'], accentTab: 'السرير والخلفية', accentLabel: 'خلفية الجدار والتسريحة', fabricLabel: 'لون السرير والمفروشات' },
+  { k: 'walkin', l: 'غرف الملابس', openLabel: ['افتح الخزائن وأدراج الجزيرة', 'أغلق الخزائن والأدراج'], accentTab: 'سطح الجزيرة والمقعد', accentLabel: 'رخام الجزيرة الوسطية', fabricLabel: 'لون البوف', defaultStyle: 'glass' },
+  { k: 'tv', l: 'وحدات التلفزيون', openLabel: ['افتح خزائن التلفزيون', 'أغلق خزائن التلفزيون'], accentTab: 'الخلفية والأريكة', accentLabel: 'لوح الخلفية والطاولة', fabricLabel: 'لون الأريكة' },
+  { k: 'display', l: 'وحدات العرض والمكتبات', openLabel: ['افتح خزائن المكتبة', 'أغلق خزائن المكتبة'], accentTab: 'الخلفية والكرسي', accentLabel: 'خلفية المكتبة والطاولة', fabricLabel: 'لون كرسي القراءة', defaultStyle: 'glass' },
+  { k: 'coffee', l: 'ركن القهوة', openLabel: ['افتح الخزائن ودرج الكبسولات', 'أغلق الخزائن والدرج'], accentTab: 'الرخام والكراسي', accentLabel: 'سطح الرخام والخلفية', fabricLabel: 'لون الكراسي' },
+  { k: 'entry', l: 'خزائن المداخل', openLabel: ['افتح خزائن المدخل والأحذية', 'أغلق خزائن المدخل'], accentTab: 'الرخام ومقعد الجلوس', accentLabel: 'سطح الكونسول', fabricLabel: 'لون مقعد الجلوس', defaultKind: 'hinged' },
+  { k: 'laundry', l: 'وحدات وخزائن الغسيل', openLabel: ['افتح الخزائن وسلة الفرز', 'أغلق الخزائن والسلة'], accentTab: 'سطح الطي والخلفية', accentLabel: 'سطح الرخام والخلفية', defaultKind: 'hinged' },
   {
     k: 'cladding',
     l: 'التكسيات الخشبية',
-    doorTab: 'التكسية والباب المخفي',
     openLabel: ['افتح الباب المخفي والدرج', 'أغلق الباب المخفي والدرج'],
     accentTab: 'الرخام والأريكة',
     accentLabel: 'لوح الرخام الجداري',
@@ -91,35 +101,21 @@ const modes: ModeInfo[] = [
     defaultStyle: 'grooved',
     styleLabels: { flat: 'ألواح خشب عريضة', grooved: 'شرائح بديل الخشب', glass: 'دمج مرايا مدخنة' },
   },
-  { k: 'furniture', l: 'الأثاث المخصص', doorTab: 'الستائر والوحدات', openLabel: ['افتح الستائر ووحدة البوفيه', 'أغلق الستائر والوحدة'], accentTab: 'الكنب والطاولات', accentLabel: 'رخام الطاولات', fabricLabel: 'قماش الكنب والستائر' },
-  {
-    k: 'wpc',
-    l: 'الأبواب الداخلية WPC',
-    doorTab: 'تصميم الأبواب',
-    openLabel: ['افتح الأبواب الداخلية', 'أغلق الأبواب الداخلية'],
-    accentTab: 'البرواز والإطار',
-    accentLabel: 'لون البرواز المحيط',
-    hideKind: true,
-    defaultKind: 'hinged',
-    defaultStyle: 'grooved',
-    styleLabels: { flat: 'مسطح مودرن', grooved: 'محفور خطوط CNC', glass: 'مدمج بزجاج' },
-  },
+  { k: 'furniture', l: 'الأثاث المخصص', openLabel: ['افتح الستائر ووحدة البوفيه', 'أغلق الستائر والوحدة'], accentTab: 'الكنب والطاولات', accentLabel: 'رخام الطاولات', fabricLabel: 'قماش الكنب والستائر' },
   {
     k: 'renovation',
     l: 'الترميم والتطوير',
-    doorTab: 'التشطيب والخزائن',
     openLabel: ['افتح خزائن الحائط', 'أغلق خزائن الحائط'],
     accentTab: 'الرخام والأثاث',
     accentLabel: 'تكسية النيش الجداري',
     fabricLabel: 'لون الجلسة',
     styleLabels: { flat: 'بانوهات نيو كلاسيك', grooved: 'تكسية شرائح مودرن', glass: 'واجهات مرايا' },
   },
-  { k: 'kitchens', l: 'حلول المطابخ', doorTab: 'خزائن المطبخ والجزيرة', openLabel: ['افتح خزائن المطبخ والجزيرة', 'أغلق خزائن المطبخ'], accentTab: 'الرخام والكراسي', accentLabel: 'رخام السطح والجزيرة الشلال', fabricLabel: 'لون كراسي البار', defaultKind: 'hinged' },
-  { k: 'commercial', l: 'القطاع التجاري', doorTab: 'الكاونتر ووحدات العرض', openLabel: ['افتح خزائن العرض الخلفية', 'أغلق الخزائن'], accentTab: 'الرخام وجلسات الضيافة', accentLabel: 'رخام الكاونتر والطاولات', fabricLabel: 'لون كراسي الضيافة', defaultKind: 'hinged', defaultStyle: 'grooved' },
+  { k: 'kitchens', l: 'حلول المطابخ', openLabel: ['افتح خزائن المطبخ والجزيرة', 'أغلق خزائن المطبخ'], accentTab: 'الرخام والكراسي', accentLabel: 'رخام السطح والجزيرة الشلال', fabricLabel: 'لون كراسي البار', defaultKind: 'hinged' },
+  { k: 'commercial', l: 'القطاع التجاري', openLabel: ['افتح خزائن العرض الخلفية', 'أغلق الخزائن'], accentTab: 'الرخام وجلسات الضيافة', accentLabel: 'رخام الكاونتر والطاولات', fabricLabel: 'لون كراسي الضيافة', defaultKind: 'hinged', defaultStyle: 'grooved' },
   {
     k: 'pocket',
     l: 'أبواب السحب المخفي',
-    doorTab: 'الباب السحب المخفي',
     openLabel: ['اسحب الباب داخل الجدار', 'أغلق الباب المخفي'],
     accentTab: 'الإطار والغرفة الداخلية',
     accentLabel: 'إطار الفتحة والجدار الداخلي',
@@ -189,8 +185,10 @@ const tabsFor = (m: Mode): Tab[] => {
 
 export default function StudioClient() {
   const [mode, setMode] = useState<Mode | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [showAllModes, setShowAllModes] = useState(false);
   const [tab, setTab] = useState<Zone>('doors');
-  const [panel, setPanel] = useState(true);
+  const [panel, setPanel] = useState(false);
   const [touch, setTouch] = useState(false);
   const [hint, setHint] = useState(true);
   const [fd, setFd] = useState(0);
@@ -208,25 +206,21 @@ export default function StudioClient() {
   const [roomLight, setRoomLight] = useState(true);
   const [night, setNight] = useState(false);
   const move = useRef({ x: 0, y: 0 });
-  const modeBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!mode || !modeBarRef.current) return;
-    const idx = modes.findIndex((x) => x.k === mode);
-    const el = modeBarRef.current.children[idx] as HTMLElement | undefined;
-    el?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }, [mode]);
-
-  useEffect(() => {
-    const sync = () => setTouch(matchMedia('(pointer: coarse)').matches || innerWidth < 768);
+    const sync = () => {
+      const coarse = matchMedia('(pointer: coarse)').matches || innerWidth < 768;
+      setTouch(coarse);
+      setPanel(innerWidth >= 768);
+    };
     sync();
-    setPanel(innerWidth >= 640);
     addEventListener('resize', sync);
     return () => removeEventListener('resize', sync);
   }, []);
 
   useEffect(() => {
-    const q = new URLSearchParams(location.search).get('mode') as Mode | null;
+    const raw = new URLSearchParams(location.search).get('mode');
+    const q = (raw === 'bedrooms' ? 'bedroom' : raw) as Mode | null;
     if (q && MODE_MAP[q]) start(q);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -234,7 +228,7 @@ export default function StudioClient() {
   useEffect(() => {
     if (!mode) return;
     setHint(true);
-    const t = setTimeout(() => setHint(false), 8000);
+    const t = setTimeout(() => setHint(false), 7000);
     return () => clearTimeout(t);
   }, [mode]);
 
@@ -254,6 +248,8 @@ export default function StudioClient() {
         setKind(nextInfo.defaultKind ?? 'sliding');
         setStyle(nextInfo.defaultStyle ?? 'flat');
         setOpen(false);
+        setMenuOpen(false);
+        setShowAllModes(false);
         setMode(md);
         return;
       }
@@ -263,12 +259,13 @@ export default function StudioClient() {
 
   const pick = (z: Zone) => {
     setTab(z);
+    setMenuOpen(false);
     setPanel(true);
     if (z === 'doors') setOpen((o) => !o);
   };
 
   return (
-    <div className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-[#1B1310]">
+    <div className="relative h-[100dvh] min-h-[540px] w-full overflow-hidden bg-[#1B1310]">
       {mode ? (
         <Scene
           cfg={{
@@ -293,109 +290,156 @@ export default function StudioClient() {
       ) : (
         <>
           <img src="/images/works/walkin/walkin-01.jpg" alt="استوديو بنيان ثلاثي الأبعاد" className="kb absolute inset-0 h-full w-full object-cover opacity-35" />
-          <div className="absolute inset-0 flex flex-col items-center justify-center overflow-y-auto px-4 pb-8 pt-28 text-center text-white">
-            <h1 className="font-display text-3xl font-bold sm:text-5xl">استوديو بنيان ثلاثي الأبعاد</h1>
-            <p className="mt-2 max-w-lg text-sm text-white/80 sm:text-base">
-              اختر أي قسم من الأقسام السبعة عشر، تجوّل داخله، افتح الأبواب والأدراج، وتحكّم بالإضاءة المخفية والليل والنهار فورًا.
+          <div className="absolute inset-0 flex flex-col items-center justify-center overflow-y-auto px-4 pb-8 pt-24 text-center text-white sm:pt-28">
+            <h1 className="font-display text-2xl font-bold sm:text-5xl">استوديو بنيان ثلاثي الأبعاد</h1>
+            <p className="mt-2 max-w-lg text-xs leading-6 text-white/80 sm:text-base">
+              اختر أي قسم من الأقسام الأربعة عشر، تجوّل داخله، افتح الأبواب والأدراج، وتحكّم بالألوان والإضاءة فورًا.
             </p>
-            <div className="mt-5 flex max-w-4xl flex-wrap justify-center gap-2">
-              {modes.map((x, i) => (
+            <div className="mt-5 flex max-w-xl flex-wrap items-center justify-center gap-2">
+              {modes.slice(0, 4).map((x, i) => (
                 <button
                   key={x.k}
                   onClick={() => start(x.k)}
-                  className={`relative inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${
-                    i === 0 ? 'ringp bg-brass text-brass' : 'border border-white/35 bg-black/35 text-white backdrop-blur-sm hover:border-brass hover:bg-black/55'
+                  className={`relative inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition sm:text-sm ${
+                    i === 0 ? 'ringp bg-brass text-brass' : 'border border-white/35 bg-black/40 text-white backdrop-blur-sm hover:border-brass hover:bg-black/60'
                   }`}
                 >
-                  <Footprints size={16} className={i === 0 ? 'text-pine' : 'text-brass'} />
+                  <Footprints size={15} className={`shrink-0 ${i === 0 ? 'text-pine' : 'text-brass'}`} />
                   <span className={i === 0 ? 'text-pine' : ''}>{x.l}</span>
+                </button>
+              ))}
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded={showAllModes}
+                onClick={() => setShowAllModes(true)}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-brass/70 bg-pine/90 px-4 py-2 text-xs font-medium text-brass backdrop-blur-sm transition hover:bg-pine sm:text-sm"
+              >
+                <MoreHorizontal size={16} />
+                <span>تصفح المزيد (+{modes.length - 4})</span>
+              </button>
+            </div>
+          </div>
+          {showAllModes && (
+            <div role="dialog" aria-modal="true" aria-label="جميع أقسام استوديو 3D" className="fixed inset-0 z-30 grid place-items-center bg-black/70 p-4 backdrop-blur-sm" onClick={() => setShowAllModes(false)}>
+              <div className="fadeup w-full max-w-md rounded-3xl border border-white/15 bg-pine p-5 text-white shadow-2xl" style={{ animationDuration: '.2s' }} onClick={(e) => e.stopPropagation()}>
+                <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2.5">
+                  <p className="text-sm font-semibold text-brass">اختر قسماً للدخول في الاستوديو ({modes.length})</p>
+                  <button type="button" aria-label="إغلاق" onClick={() => setShowAllModes(false)} className="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-white/20">
+                    <X size={15} />
+                  </button>
+                </div>
+                <div className="grid max-h-[62dvh] grid-cols-2 gap-2 overflow-y-auto">
+                  {modes.map((x) => (
+                    <button
+                      key={x.k}
+                      onClick={() => start(x.k)}
+                      className="flex min-h-[42px] items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-start text-xs font-medium text-white transition hover:bg-brass hover:text-pine"
+                    >
+                      <Footprints size={14} className="shrink-0 opacity-80" />
+                      <span className="leading-snug">{x.l}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+
+      {/* زر واحد أنيق يجمع اختيار القسم والتحكم بالمشهد بدون أي قص في الجوال */}
+      {mode && (
+        <div className="absolute start-3 top-[4.85rem] z-20 sm:start-4 sm:top-28">
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            onClick={() => {
+              setMenuOpen((v) => !v);
+              if (innerWidth < 768) setPanel(false);
+            }}
+            className="inline-flex h-10 max-w-[calc(100vw-1.5rem)] items-center gap-2 rounded-full bg-pine/95 px-3.5 text-xs font-medium text-white shadow-xl ring-1 ring-brass/50 backdrop-blur-md transition hover:bg-pine sm:h-11 sm:px-4 sm:text-sm"
+          >
+            <SlidersHorizontal size={15} className="shrink-0 text-brass" />
+            <span className="truncate">{info.l}</span>
+            <span className="hidden text-white/50 sm:inline">· القائمة والتحكم</span>
+            {menuOpen ? <ChevronUp size={15} className="shrink-0 text-brass" /> : <ChevronDown size={15} className="shrink-0 text-brass" />}
+          </button>
+        </div>
+      )}
+
+      {mode && menuOpen && (
+        <>
+          <div className="fixed inset-0 z-20 bg-black/45 backdrop-blur-[1px]" onClick={() => setMenuOpen(false)} />
+          <div className="fadeup fixed inset-x-3 top-[7.75rem] z-30 max-h-[72dvh] overflow-y-auto rounded-[24px] bg-pine/95 p-4 text-white shadow-2xl ring-1 ring-white/15 backdrop-blur-md sm:inset-x-auto sm:start-4 sm:top-[10.25rem] sm:w-[24rem]" style={{ animationDuration: '.25s' }}>
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+              <p className="text-xs font-semibold text-brass">أدوات التحكم بالمشهد</p>
+              <button type="button" aria-label="إغلاق القائمة" onClick={() => setMenuOpen(false)} className="grid h-7 w-7 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
+                <X size={14} />
+              </button>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                aria-pressed={open}
+                onClick={() => setOpen((o) => !o)}
+                className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium transition ${
+                  open ? 'bg-brass text-pine' : 'bg-white/10 text-white hover:bg-white/20'
+                }`}
+              >
+                <DoorOpen size={15} className="shrink-0" />
+                <span className="truncate">{open ? info.openLabel[1] : info.openLabel[0]}</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={led}
+                onClick={() => setLed((l) => !l)}
+                className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium transition ${
+                  led ? 'bg-brass text-pine' : 'bg-white/10 text-white hover:bg-white/20'
+                }`}
+              >
+                <Lightbulb size={15} className="shrink-0" />
+                <span>{led ? 'LED يعمل' : 'LED مطفأ'}</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={night}
+                onClick={() => setNight((n) => !n)}
+                className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium transition ${
+                  night ? 'bg-brass text-pine' : 'bg-white/10 text-white hover:bg-white/20'
+                }`}
+              >
+                {night ? <Moon size={15} className="shrink-0" /> : <Sun size={15} className="shrink-0" />}
+                <span>{night ? 'وضع الليل' : 'وضع النهار'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setMode(null);
+                }}
+                className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-white/10 px-2.5 py-2 text-xs font-medium text-white transition hover:bg-white/20"
+              >
+                <LayoutGrid size={15} className="shrink-0 text-brass" />
+                <span>كل الأقسام</span>
+              </button>
+            </div>
+
+            <p className="mt-4 border-t border-white/10 pt-3 text-xs font-semibold text-brass">تغيير القسم ({modes.length} قسماً)</p>
+            <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+              {modes.map((x) => (
+                <button
+                  key={x.k}
+                  onClick={() => start(x.k)}
+                  className={`min-h-[38px] rounded-xl px-2.5 py-2 text-start text-xs leading-snug transition ${
+                    mode === x.k ? 'bg-brass font-semibold text-pine' : 'bg-white/10 text-white/90 hover:bg-white/20'
+                  }`}
+                >
+                  {x.l}
                 </button>
               ))}
             </div>
           </div>
         </>
-      )}
-
-      {mode && (
-        <div className="absolute inset-x-0 top-[6.75rem] z-10 flex items-center gap-1.5 px-2.5 sm:top-28 sm:px-4">
-          <button
-            type="button"
-            onClick={() => setMode(null)}
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-pine/95 px-3 text-xs font-medium text-brass shadow-lg ring-1 ring-brass/40 transition hover:bg-pine sm:h-10 sm:px-3.5"
-          >
-            <LayoutGrid size={14} />
-            <span>كل الأقسام</span>
-          </button>
-          <button
-            type="button"
-            aria-label="تمرير لليمين"
-            onClick={() => modeBarRef.current?.scrollBy({ left: 240, behavior: 'smooth' })}
-            className="hidden h-9 w-9 shrink-0 place-items-center rounded-full bg-black/60 text-white shadow backdrop-blur hover:bg-black/80 md:grid"
-          >
-            <ChevronRight size={16} />
-          </button>
-          <div ref={modeBarRef} className="noscroll flex flex-1 gap-1.5 overflow-x-auto py-1" role="tablist" aria-label="أقسام الاستوديو">
-            {modes.map((x) => (
-              <button
-                key={x.k}
-                role="tab"
-                aria-selected={mode === x.k}
-                onClick={() => start(x.k)}
-                className={`shrink-0 rounded-full px-3.5 py-2 text-xs shadow-lg backdrop-blur transition sm:px-4 sm:text-sm ${
-                  mode === x.k ? 'bg-brass font-semibold text-pine' : 'bg-pine/80 text-white hover:bg-pine'
-                }`}
-              >
-                {x.l}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            aria-label="تمرير لليسار"
-            onClick={() => modeBarRef.current?.scrollBy({ left: -240, behavior: 'smooth' })}
-            className="hidden h-9 w-9 shrink-0 place-items-center rounded-full bg-black/60 text-white shadow backdrop-blur hover:bg-black/80 md:grid"
-          >
-            <ChevronLeft size={16} />
-          </button>
-        </div>
-      )}
-
-      {mode && (
-        <div className="absolute start-3 top-[9.5rem] z-10 flex flex-wrap gap-1.5 sm:start-4 sm:top-40">
-          <button
-            type="button"
-            aria-pressed={open}
-            onClick={() => setOpen((o) => !o)}
-            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-xs font-medium shadow-lg backdrop-blur transition ${
-              open ? 'bg-brass text-pine' : 'bg-pine/90 text-white ring-1 ring-white/20 hover:bg-pine'
-            }`}
-          >
-            <DoorOpen size={15} />
-            <span>{open ? info.openLabel[1] : info.openLabel[0]}</span>
-          </button>
-          <button
-            type="button"
-            aria-pressed={led}
-            onClick={() => setLed((l) => !l)}
-            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-xs font-medium shadow-lg backdrop-blur transition ${
-              led ? 'bg-brass text-pine' : 'bg-pine/90 text-white ring-1 ring-white/20 hover:bg-pine'
-            }`}
-          >
-            <Lightbulb size={15} />
-            <span>{led ? 'LED يعمل' : 'LED مطفأ'}</span>
-          </button>
-          <button
-            type="button"
-            aria-pressed={night}
-            onClick={() => setNight((n) => !n)}
-            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-xs font-medium shadow-lg backdrop-blur transition ${
-              night ? 'bg-brass text-pine' : 'bg-pine/90 text-white ring-1 ring-white/20 hover:bg-pine'
-            }`}
-          >
-            {night ? <Moon size={15} /> : <Sun size={15} />}
-            <span>{night ? 'وضع الليل' : 'وضع النهار'}</span>
-          </button>
-        </div>
       )}
 
       {mode && hint && (
@@ -405,16 +449,7 @@ export default function StudioClient() {
       )}
 
       {mode && touch && !panel && (
-        <div className="absolute bottom-24 start-4 z-10 sm:hidden">
-          <Joystick
-            onMove={(x, y) => {
-              move.current = { x, y };
-            }}
-          />
-        </div>
-      )}
-      {mode && touch && (
-        <div className="absolute bottom-6 start-4 z-10 hidden sm:block">
+        <div className="absolute bottom-4 start-3 z-10 sm:bottom-6 sm:start-4">
           <Joystick
             onMove={(x, y) => {
               move.current = { x, y };
@@ -423,8 +458,22 @@ export default function StudioClient() {
         </div>
       )}
 
-      {mode && (
-        <div className="absolute inset-x-3 bottom-3 z-10 max-h-[48%] overflow-auto rounded-[26px] bg-pine/95 p-3.5 text-white shadow-2xl ring-1 ring-white/15 backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:end-4 sm:top-40 sm:max-h-[calc(100svh-11rem)] sm:w-[21rem]">
+      {mode && !panel && (
+        <button
+          type="button"
+          onClick={() => {
+            setMenuOpen(false);
+            setPanel(true);
+          }}
+          className="absolute bottom-5 end-3 z-20 inline-flex h-11 items-center gap-2 rounded-full bg-brass px-4 text-xs font-semibold text-pine shadow-2xl transition hover:bg-brass2 sm:end-4 sm:text-sm"
+        >
+          <Palette size={16} />
+          <span>الألوان والخامات</span>
+        </button>
+      )}
+
+      {mode && panel && (
+        <div className="absolute inset-x-3 bottom-3 z-20 max-h-[46dvh] overflow-auto rounded-[24px] bg-pine/95 p-3.5 text-white shadow-2xl ring-1 ring-white/15 backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:end-4 sm:top-28 sm:max-h-[calc(100dvh-8.5rem)] sm:w-[21rem]">
           <div className="flex items-start justify-between gap-1.5">
             <div className="flex flex-1 flex-wrap gap-1" role="tablist">
               {tabs.map((t) => (
@@ -442,176 +491,174 @@ export default function StudioClient() {
                 </button>
               ))}
             </div>
-            <button aria-label={panel ? 'طي اللوحة' : 'فتح اللوحة'} onClick={() => setPanel(!panel)} className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10">
-              {panel ? <ChevronDown size={16} /> : <ChevronUp size={16} />}
+            <button aria-label="إخفاء لوحة التخصيص" onClick={() => setPanel(false)} className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20">
+              <ChevronDown size={16} />
             </button>
           </div>
 
-          {panel && (
-            <div className="mt-3 grid gap-3.5">
-              {tab === 'doors' && (
-                <>
-                  <div>
-                    <p className="mb-2 text-xs text-white/65">لون وخامة الخشب</p>
-                    <div className="flex flex-wrap gap-2">
-                      {finishes.slice(0, 6).map((f, i) => (
-                        <button key={f.id} aria-label={f.label} title={f.label} aria-pressed={i === fd} onClick={() => setFd(i)} className={dot(i === fd)} style={{ background: f.base }} />
-                      ))}
-                    </div>
+          <div className="mt-3 grid gap-3.5">
+            {tab === 'doors' && (
+              <>
+                <div>
+                  <p className="mb-2 text-xs text-white/65">لون وخامة الخشب</p>
+                  <div className="flex flex-wrap gap-2">
+                    {finishes.slice(0, 6).map((f, i) => (
+                      <button key={f.id} aria-label={f.label} title={f.label} aria-pressed={i === fd} onClick={() => setFd(i)} className={dot(i === fd)} style={{ background: f.base }} />
+                    ))}
                   </div>
-                  {!info.hideKind && (
-                    <div>
-                      <p className="mb-2 text-xs text-white/65">آلية فتح الأبواب</p>
-                      <div className="flex flex-wrap gap-2">
-                        {([['sliding', 'سحب منزلقة'], ['hinged', 'مفصلية']] as const).map(([k, l]) => (
-                          <button key={k} aria-pressed={kind === k} onClick={() => setKind(k)} className={chip(kind === k)}>
-                            {l}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                </div>
+                {!info.hideKind && (
                   <div>
-                    <p className="mb-2 text-xs text-white/65">نمط التصميم</p>
+                    <p className="mb-2 text-xs text-white/65">آلية فتح الأبواب</p>
                     <div className="flex flex-wrap gap-2">
-                      {(['flat', 'grooved', 'glass'] as const).map((k) => (
-                        <button key={k} aria-pressed={style === k} onClick={() => setStyle(k)} className={chip(style === k)}>
-                          {sLabels[k]}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <p className="mb-2 text-xs text-white/65">المقابض والإكسسوارات</p>
-                    <div className="flex flex-wrap gap-2">
-                      {([['hidden', 'مخفية'], ['gold', 'ذهبية'], ['black', 'سوداء']] as const).map(([k, l]) => (
-                        <button key={k} aria-pressed={handle === k} onClick={() => setHandle(k)} className={chip(handle === k)}>
+                      {([['sliding', 'سحب منزلقة'], ['hinged', 'مفصلية']] as const).map(([k, l]) => (
+                        <button key={k} aria-pressed={kind === k} onClick={() => setKind(k)} className={chip(kind === k)}>
                           {l}
                         </button>
                       ))}
                     </div>
                   </div>
-                  <button aria-pressed={open} onClick={() => setOpen(!open)} className={chip(open)}>
-                    {open ? info.openLabel[1] : info.openLabel[0]}
-                  </button>
-                </>
-              )}
-
-              {tab === 'bed' && (
-                <>
-                  {info.accentLabel && (
-                    <div>
-                      <p className="mb-2 text-xs text-white/65">{info.accentLabel}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {finishes.map((f, i) => (
-                          <button key={f.id} aria-label={f.label} title={f.label} aria-pressed={i === fh} onClick={() => setFh(i)} className={dot(i === fh)} style={{ background: f.base }} />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                  {info.fabricLabel && (
-                    <div>
-                      <p className="mb-2 text-xs text-white/65">{info.fabricLabel}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {fabrics.map((b, i) => (
-                          <button key={b.c} aria-label={b.n} title={b.n} aria-pressed={i === bedc} onClick={() => setBedc(i)} className={dot(i === bedc)} style={{ background: b.c }} />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </>
-              )}
-
-              {tab === 'side' && (
+                )}
                 <div>
-                  <p className="mb-2 text-xs text-white/65">لون دهان الجدران</p>
+                  <p className="mb-2 text-xs text-white/65">نمط التصميم</p>
                   <div className="flex flex-wrap gap-2">
-                    {sides.map((x, i) => (
-                      <button key={x.c} aria-label={x.n} title={x.n} aria-pressed={i === side} onClick={() => setSide(i)} className={dot(i === side)} style={{ background: x.c }} />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {tab === 'floor' && (
-                <div>
-                  <p className="mb-2 text-xs text-white/65">خامة الأرضية</p>
-                  <div className="flex flex-wrap gap-2">
-                    {floors.map((f, i) => (
-                      <button key={f.id} aria-pressed={i === fl} onClick={() => setFl(i)} className={chip(i === fl)}>
-                        {f.label}
+                    {(['flat', 'grooved', 'glass'] as const).map((k) => (
+                      <button key={k} aria-pressed={style === k} onClick={() => setStyle(k)} className={chip(style === k)}>
+                        {sLabels[k]}
                       </button>
                     ))}
                   </div>
                 </div>
-              )}
-
-              {tab === 'light' && (
-                <>
-                  <div>
-                    <p className="mb-2 text-xs text-white/65">التحكم بالإنارة</p>
-                    <div className="flex flex-wrap gap-2">
-                      <button aria-pressed={led} onClick={() => setLed(!led)} className={chip(led)}>
-                        {led ? 'الإضاءة المخفية: تعمل' : 'الإضاءة المخفية: مطفأة'}
+                <div>
+                  <p className="mb-2 text-xs text-white/65">المقابض والإكسسوارات</p>
+                  <div className="flex flex-wrap gap-2">
+                    {([['hidden', 'مخفية'], ['gold', 'ذهبية'], ['black', 'سوداء']] as const).map(([k, l]) => (
+                      <button key={k} aria-pressed={handle === k} onClick={() => setHandle(k)} className={chip(handle === k)}>
+                        {l}
                       </button>
-                      <button aria-pressed={roomLight} onClick={() => setRoomLight(!roomLight)} className={chip(roomLight)}>
-                        {roomLight ? 'سبوت السقف: يعمل' : 'سبوت السقف: مطفأ'}
-                      </button>
-                    </div>
+                    ))}
                   </div>
+                </div>
+                <button aria-pressed={open} onClick={() => setOpen(!open)} className={chip(open)}>
+                  {open ? info.openLabel[1] : info.openLabel[0]}
+                </button>
+              </>
+            )}
+
+            {tab === 'bed' && (
+              <>
+                {info.accentLabel && (
                   <div>
-                    <p className="mb-2 text-xs text-white/65">لون الإضاءة المخفية LED</p>
+                    <p className="mb-2 text-xs text-white/65">{info.accentLabel}</p>
                     <div className="flex flex-wrap gap-2">
-                      {leds.map((l, i) => (
-                        <button
-                          key={l.c}
-                          aria-pressed={led && i === lc}
-                          onClick={() => {
-                            setLc(i);
-                            setLed(true);
-                          }}
-                          className={chip(led && i === lc)}
-                        >
-                          {l.n}
-                        </button>
+                      {finishes.map((f, i) => (
+                        <button key={f.id} aria-label={f.label} title={f.label} aria-pressed={i === fh} onClick={() => setFh(i)} className={dot(i === fh)} style={{ background: f.base }} />
                       ))}
                     </div>
                   </div>
-                  <label className="grid gap-1 text-xs text-white/75">
-                    شدة الإضاءة المخفية ({Math.round(lv * 100)}%)
-                    <input
-                      type="range"
-                      min={0.15}
-                      max={1.5}
-                      step={0.05}
-                      value={lv}
-                      onChange={(e) => {
-                        setLv(+e.target.value);
-                        if (!led) setLed(true);
-                      }}
-                      className="accent-[#E4A877]"
-                    />
-                  </label>
+                )}
+                {info.fabricLabel && (
                   <div>
-                    <p className="mb-2 text-xs text-white/65">وقت المشهد</p>
-                    <div className="flex gap-2">
-                      <button aria-pressed={!night} onClick={() => setNight(false)} className={chip(!night)}>
-                        نهار طبيعي
-                      </button>
-                      <button aria-pressed={night} onClick={() => setNight(true)} className={chip(night)}>
-                        مساء وليل
-                      </button>
+                    <p className="mb-2 text-xs text-white/65">{info.fabricLabel}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {fabrics.map((b, i) => (
+                        <button key={b.c} aria-label={b.n} title={b.n} aria-pressed={i === bedc} onClick={() => setBedc(i)} className={dot(i === bedc)} style={{ background: b.c }} />
+                      ))}
                     </div>
                   </div>
-                </>
-              )}
+                )}
+              </>
+            )}
 
-              <a href={waLink(msg)} className="inline-flex items-center justify-center gap-2 rounded-full bg-brass px-5 py-3 text-sm font-semibold text-pine transition hover:bg-brass2">
-                <MessageCircle size={16} />
-                اطلب هذا التصميم عبر واتساب
-              </a>
-            </div>
-          )}
+            {tab === 'side' && (
+              <div>
+                <p className="mb-2 text-xs text-white/65">لون دهان الجدران</p>
+                <div className="flex flex-wrap gap-2">
+                  {sides.map((x, i) => (
+                    <button key={x.c} aria-label={x.n} title={x.n} aria-pressed={i === side} onClick={() => setSide(i)} className={dot(i === side)} style={{ background: x.c }} />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {tab === 'floor' && (
+              <div>
+                <p className="mb-2 text-xs text-white/65">خامة الأرضية</p>
+                <div className="flex flex-wrap gap-2">
+                  {floors.map((f, i) => (
+                    <button key={f.id} aria-pressed={i === fl} onClick={() => setFl(i)} className={chip(i === fl)}>
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {tab === 'light' && (
+              <>
+                <div>
+                  <p className="mb-2 text-xs text-white/65">التحكم بالإنارة</p>
+                  <div className="flex flex-wrap gap-2">
+                    <button aria-pressed={led} onClick={() => setLed(!led)} className={chip(led)}>
+                      {led ? 'الإضاءة المخفية: تعمل' : 'الإضاءة المخفية: مطفأة'}
+                    </button>
+                    <button aria-pressed={roomLight} onClick={() => setRoomLight(!roomLight)} className={chip(roomLight)}>
+                      {roomLight ? 'سبوت السقف: يعمل' : 'سبوت السقف: مطفأ'}
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <p className="mb-2 text-xs text-white/65">لون الإضاءة المخفية LED</p>
+                  <div className="flex flex-wrap gap-2">
+                    {leds.map((l, i) => (
+                      <button
+                        key={l.c}
+                        aria-pressed={led && i === lc}
+                        onClick={() => {
+                          setLc(i);
+                          setLed(true);
+                        }}
+                        className={chip(led && i === lc)}
+                      >
+                        {l.n}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <label className="grid gap-1 text-xs text-white/75">
+                  شدة الإضاءة المخفية ({Math.round(lv * 100)}%)
+                  <input
+                    type="range"
+                    min={0.15}
+                    max={1.5}
+                    step={0.05}
+                    value={lv}
+                    onChange={(e) => {
+                      setLv(+e.target.value);
+                      if (!led) setLed(true);
+                    }}
+                    className="accent-[#E4A877]"
+                  />
+                </label>
+                <div>
+                  <p className="mb-2 text-xs text-white/65">وقت المشهد</p>
+                  <div className="flex gap-2">
+                    <button aria-pressed={!night} onClick={() => setNight(false)} className={chip(!night)}>
+                      نهار طبيعي
+                    </button>
+                    <button aria-pressed={night} onClick={() => setNight(true)} className={chip(night)}>
+                      مساء وليل
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
+
+            <a href={waLink(msg)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-brass px-5 py-3 text-sm font-semibold text-pine transition hover:bg-brass2">
+              <MessageCircle size={16} />
+              اطلب هذا التصميم عبر واتساب
+            </a>
+          </div>
         </div>
       )}
     </div>

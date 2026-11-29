@@ -3,19 +3,22 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
 import type { Article } from '@/data/articles';
+import SingleRowTabs from './SingleRowTabs';
 
 const catTabs = [
-  { k: 'all', l: 'جميع المقالات' },
-  { k: 'closets', l: 'الخزائن والأبواب والمداخل' },
-  { k: 'bedrooms', l: 'غرف النوم والترميم' },
-  { k: 'walk-in-closets', l: 'غرف الملابس' },
-  { k: 'furniture', l: 'التلفزيون والمطابخ والديكور' },
+  { k: 'all', l: 'جميع المقالات', shortLabel: 'الكل' },
+  { k: 'closets', l: 'الخزائن والمداخل والغسيل', shortLabel: 'الخزائن' },
+  { k: 'bedrooms', l: 'غرف النوم والترميم', shortLabel: 'غرف النوم' },
+  { k: 'walk-in-closets', l: 'غرف الملابس', shortLabel: 'غرف الملابس' },
+  { k: 'furniture', l: 'التلفزيون والمطابخ والأثاث', shortLabel: 'الأثاث' },
 ];
 
 export default function BlogClient({ articles }: { articles: Article[] }) {
   const [cat, setCat] = useState('all');
   const [q, setQ] = useState('');
   const needle = q.trim();
+
+  const countFor = (k: string) => (k === 'all' ? articles.length : articles.filter((a) => a.cat === k).length);
 
   const filtered = articles.filter((a) => {
     if (cat !== 'all' && a.cat !== cat) return false;
@@ -24,32 +27,28 @@ export default function BlogClient({ articles }: { articles: Article[] }) {
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12 md:py-16">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div className="noscroll -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0" role="tablist" aria-label="تصنيف المقالات">
-          {catTabs.map((t) => (
-            <button
-              key={t.k}
-              role="tab"
-              aria-selected={cat === t.k}
-              onClick={() => setCat(t.k)}
-              className={`inline-flex min-h-[42px] shrink-0 items-center rounded-full border px-4 py-2 text-sm transition ${
-                cat === t.k ? 'border-pine bg-pine text-white dark:border-brass dark:bg-brass dark:text-pine' : 'border-line hover:border-gold'
-              }`}
-            >
-              {t.l}
-            </button>
-          ))}
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-5 md:py-14">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="min-w-0 flex-1">
+          <SingleRowTabs
+            items={catTabs.map((t) => ({ k: t.k, l: t.l, shortLabel: t.shortLabel, count: countFor(t.k) }))}
+            value={cat}
+            onChange={setCat}
+            ariaLabel="تصنيف المقالات"
+            mobileVisible={3}
+            desktopVisible={5}
+          />
         </div>
-        <div className="relative min-w-[230px]">
+        <div className="relative w-full md:w-64 md:shrink-0">
           <Search size={16} className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted" />
           <input
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
+            maxLength={80}
             placeholder="ابحث في الأدلة والمقالات…"
             aria-label="ابحث في المدونة"
-            className="h-11 w-full rounded-full border border-line bg-surface pe-4 ps-10 text-sm outline-none transition focus:border-gold"
+            className="h-11 w-full rounded-full border border-line bg-surface pe-4 ps-10 text-base outline-none transition focus:border-gold sm:text-sm"
           />
         </div>
       </div>
@@ -57,7 +56,7 @@ export default function BlogClient({ articles }: { articles: Article[] }) {
       {filtered.length === 0 ? (
         <p className="mt-10 text-muted">لا توجد مقالات مطابقة للبحث الحالي.</p>
       ) : (
-        <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((a) => (
             <article key={a.slug} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-surface p-3 transition hover:border-gold/70 hover:shadow-lg">
               <Link href={`/blog/${a.slug}/`} className="group block flex-1">

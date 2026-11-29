@@ -8,6 +8,7 @@ import CtaBand from '@/components/CtaBand';
 import { articles } from '@/data/articles';
 import { categories } from '@/data/categories';
 import { siteUrl } from '@/data/siteConfig';
+import { safeJsonLd } from '@/lib/safe';
 
 export const generateStaticParams = () => articles.map((a) => ({ slug: a.slug }));
 
@@ -67,23 +68,10 @@ export default function Page({ params }: { params: { slug: string } }) {
     ],
   };
 
-  const ldFaq = a.faq?.length
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: a.faq.map((q) => ({
-          '@type': 'Question',
-          name: q.q,
-          acceptedAnswer: { '@type': 'Answer', text: q.a },
-        })),
-      }
-    : null;
-
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldArticle) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldBreadcrumb) }} />
-      {ldFaq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldFaq) }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ldArticle) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ldBreadcrumb) }} />
       <PageHero title={a.title} crumbs={[{ label: 'المدونة', href: '/blog/' }, { label: 'مقال' }]} />
       <article className="mx-auto max-w-2xl px-5 py-12 md:py-16">
         <img src={a.image} alt={a.alt} className="mb-8 aspect-[3/2] w-full rounded-3xl object-cover shadow-md" />
@@ -114,40 +102,33 @@ export default function Page({ params }: { params: { slug: string } }) {
           )
         )}
 
-        <div className="mt-10 flex flex-wrap gap-2.5 rounded-3xl border border-line bg-surface p-5">
+        <div className="mt-10 flex flex-col gap-3 rounded-3xl border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
           {a.serviceId && (
             <Link
               href={`/studio/?mode=${a.serviceId}`}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-pine px-5 py-2 text-sm font-medium text-white transition hover:bg-pine2 dark:bg-brass dark:text-pine"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-pine px-5 py-2.5 text-sm font-medium text-white transition hover:bg-pine2 dark:bg-brass dark:text-pine"
             >
               <Footprints size={16} />
               جرّب التصميم في استوديو 3D
             </Link>
           )}
-          {a.galleryCat && (
-            <Link
-              href={`/portfolio/?cat=${a.galleryCat}`}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-line px-5 py-2 text-sm transition hover:border-gold hover:text-gold"
-            >
-              <Images size={16} />
-              شاهد صور القسم في المعرض
+          <div className="flex items-center justify-center gap-4 text-xs sm:text-sm">
+            {a.galleryCat && (
+              <Link href={`/portfolio/?cat=${a.galleryCat}`} className="inline-flex items-center gap-1.5 text-ink underline decoration-gold/70 underline-offset-4 hover:text-gold">
+                <Images size={15} />
+                المعرض
+              </Link>
+            )}
+            <Link href="/calculator/" className="inline-flex items-center gap-1.5 text-ink underline decoration-gold/70 underline-offset-4 hover:text-gold">
+              <Calculator size={15} />
+              الحاسبة
             </Link>
-          )}
-          <Link
-            href="/calculator/"
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-line px-5 py-2 text-sm transition hover:border-gold hover:text-gold"
-          >
-            <Calculator size={16} />
-            احسب التكلفة في 30 ثانية
-          </Link>
-          {c && (
-            <Link
-              href={`/products/${c.slug}/`}
-              className="inline-flex min-h-[42px] items-center rounded-full border border-line px-5 py-2 text-sm transition hover:border-gold hover:text-gold"
-            >
-              قسم {c.title}
-            </Link>
-          )}
+            {c && (
+              <Link href={`/products/${c.slug}/`} className="text-ink underline decoration-gold/70 underline-offset-4 hover:text-gold">
+                {c.title}
+              </Link>
+            )}
+          </div>
         </div>
 
         {a.faq && a.faq.length > 0 && (

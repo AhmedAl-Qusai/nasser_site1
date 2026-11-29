@@ -1,4 +1,4 @@
-import { works as curated, type BedroomSubcategory, type Work, type WorkCategory } from '@/data/works';
+import { works as curated, type FurnitureSubcategory, type Work, type WorkCategory } from '@/data/works';
 import { workTitles } from '@/data/workTitles';
 import { EXT, listDir } from './img';
 
@@ -6,18 +6,27 @@ type ScanSource = {
   dir: string;
   category: WorkCategory;
   label: string;
-  subcategory?: BedroomSubcategory;
+  subcategory?: FurnitureSubcategory;
   subLabel?: string;
 };
 
 const sources: ScanSource[] = [
   { dir: 'closets', category: 'closets', label: 'حلول الخزائن' },
-  { dir: 'bedrooms/design', category: 'bedrooms', subcategory: 'design', label: 'تصميم غرف النوم', subLabel: 'قسم تصميم غرف النوم' },
-  { dir: 'bedrooms/dimensions', category: 'bedrooms', subcategory: 'dimensions', label: 'مقاسات غرف النوم', subLabel: 'قسم مقاسات غرف النوم' },
+  { dir: 'bedrooms', category: 'bedrooms', label: 'غرف النوم' },
   { dir: 'walkin', category: 'walkin', label: 'غرف الملابس' },
   { dir: 'tv', category: 'tv', label: 'وحدات التلفزيون' },
   { dir: 'display', category: 'display', label: 'وحدات العرض والمكتبات' },
+  { dir: 'coffee', category: 'coffee', label: 'ركن القهوة' },
+  { dir: 'entry', category: 'entry', label: 'خزائن المداخل' },
+  { dir: 'laundry', category: 'laundry', label: 'وحدات وخزائن الغسيل' },
+  { dir: 'cladding', category: 'cladding', label: 'التكسيات الخشبية والديكور الجداري' },
+  { dir: 'furniture/tables', category: 'furniture', subcategory: 'tables', label: 'قسم الطاولات', subLabel: 'الأثاث المخصص · قسم الطاولات' },
+  { dir: 'furniture/curtains', category: 'furniture', subcategory: 'curtains', label: 'قسم الستائر', subLabel: 'الأثاث المخصص · قسم الستائر' },
+  { dir: 'furniture/sofas', category: 'furniture', subcategory: 'sofas', label: 'قسم الكنب', subLabel: 'الأثاث المخصص · قسم الكنب' },
   { dir: 'renovation', category: 'renovation', label: 'ترميم وتطوير' },
+  { dir: 'kitchens', category: 'kitchens', label: 'حلول المطابخ' },
+  { dir: 'commercial', category: 'commercial', label: 'القطاع التجاري والضيافة' },
+  { dir: 'pocket', category: 'pocket', label: 'أبواب السحب المخفي' },
 ];
 
 // يقرأ الصور تلقائيًا من public/images/works/<المسار>/ (صور مفردة أو أزواج -before/-after)
@@ -58,13 +67,22 @@ export function getFeatured(): (Work & { before: string })[] {
 
 export function getHomeShowcase(): Work[] {
   const all = getWorks();
-  const order: WorkCategory[] = ['closets', 'bedrooms', 'walkin', 'tv', 'display'];
+  const order: WorkCategory[] = [
+    'closets',
+    'bedrooms',
+    'walkin',
+    'tv',
+    'display',
+    'coffee',
+    'entry',
+    'laundry',
+    'cladding',
+    'furniture',
+  ];
   const picked: Work[] = [];
-  for (let round = 0; round < 2; round++) {
-    for (const cat of order) {
-      const match = all.filter((w) => w.category === cat && (!w.subcategory || w.subcategory === 'design'))[round];
-      if (match) picked.push(match);
-    }
+  for (const cat of order) {
+    const match = all.find((w) => w.category === cat);
+    if (match) picked.push(match);
   }
   return picked;
 }

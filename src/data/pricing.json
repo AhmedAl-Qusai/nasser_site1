@@ -1,5 +1,5 @@
 {
-  "_help": "أسعار المتر المربع (العرض × الارتفاع) بالريال. لإضافة قسم جديد: انسخ كتلة خدمة، وضع لها designs وأسعارها. الخدمات التي designs فيها null لا تظهر في الحاسبة حتى تُملأ. unit: m2 = متر مربع، m = متر طولي.",
+  "_help": "أسعار المتر المربع (العرض × الارتفاع) بالريال للخزائن والخشبيات فقط. بقية الأقسام تسعّر حسب التصميم والمساحة والاتفاق بعد المعاينة.",
   "placeholder": false,
   "currency": "ريال سعودي",
   "round": 50,
@@ -17,15 +17,17 @@
     { "id": "german", "label": "شيبورد ألماني (إيجر / بلوم / مصدر)", "hint": "فاخر" }
   ],
   "services": [
-    { "id": "closets", "label": "خزائن ملابس", "hint": "خزانة مفصّلة بالمقاس", "icon": "DoorClosed", "unit": "m2",
+    {
+      "id": "closets",
+      "label": "الخزائن والخشبيات",
+      "hint": "تفصيل الخزائن والدواليب والوحدات الخشبية بالمقاس",
+      "icon": "DoorClosed",
+      "unit": "m2",
       "designs": [
         { "id": "open", "label": "بدون أبواب", "hint": "رفوف وأقسام مفتوحة", "prices": { "thai": 650, "euro": 750, "german": 850 } },
         { "id": "wood", "label": "أبواب خشب", "hint": "أبواب خشبية كاملة", "prices": { "thai": 750, "euro": 850, "german": 950 } },
         { "id": "glass", "label": "أبواب زجاج", "hint": "أبواب زجاج بإطار", "prices": { "thai": 850, "euro": 950, "german": 1050 } }
-      ] },
-    { "id": "walkin", "label": "غرفة ملابس", "hint": "Walk-in Closet", "icon": "Shirt", "unit": "m2", "designs": null },
-    { "id": "tv", "label": "وحدة تلفزيون", "hint": "وحدة جدارية", "icon": "Tv", "unit": "m2", "designs": null },
-    { "id": "coffee", "label": "ركن قهوة", "hint": "Coffee Corner", "icon": "Coffee", "unit": "m2", "designs": null },
-    { "id": "bedroom", "label": "غرفة نوم متكاملة", "hint": "سرير + خزانة + ملحقات", "icon": "BedDouble", "unit": "m2", "designs": null }
+      ]
+    }
   ]
 }
